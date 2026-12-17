@@ -1,14 +1,12 @@
 // The page opens under heavy cloud. Waiting clears it slowly, waving clears it
-// faster, and the words only appear in the clear sky. One cloud is darker than
-// the rest: pressing it plays music, which carries on after the sky has cleared.
-// The pixel cloud in the corner plays a second, 8-bit piece.
+// faster, and the words only appear in the clear sky. The pixel cloud in the
+// corner plays 8-bit music, and rains while it does.
 //
 // Without WebGL, or with reduced motion, there are no clouds and the words
 // are simply there.
 (() => {
   const root = document.documentElement
   const canvas = document.querySelector('canvas')
-  const storm = document.querySelector('#storm')
   const chip = document.querySelector('#chip')
   const giveUp = () => { root.className = ''; canvas.remove() }
 
@@ -27,7 +25,7 @@
     uniform vec3 m;      // pointer x, y in pixels, and how present it is (0..1)
 
     const vec3 sun = vec3(-.55, .6, -.58); // behind the left shoulder
-    float lift; // per pixel: the storm thickens the cloud, the pointer thins it
+    float lift; // per pixel: the pointer thins the cloud around it
 
     float hash(vec2 p) {
       vec3 q = fract(p.xyx * .1031);
@@ -66,11 +64,8 @@
       vec3 sky = mix(vec3(.87, .91, .94), vec3(.50, .68, .87), pow(v, .9));
       sky = mix(sky, vec3(.95, .90, .85), .6 * pow(1. - v, 4.));
 
-      // The storm: a ragged patch, not a disc.
-      float ragged = noise(vec3(uv * 5., t * .03)) + .5 * noise(vec3(uv * 11., t * .05)) - .75;
-      float dark = smoothstep(.2, 0., length(gl_FragCoord.xy - r * vec2(.7, .7)) / unit + .15 * ragged);
       float part = m.z * smoothstep(.3, 0., length(gl_FragCoord.xy - m.xy) / unit);
-      lift = .05 * dark - .4 * part;
+      lift = -.4 * part;
 
       vec4 sum = vec4(0.);
       if (k > 0.) {
@@ -88,7 +83,6 @@
             float h = (p.y - 1.) / 3.2;
             vec3 c = mix(vec3(.30, .35, .45), vec3(1., .98, .94), clamp(.1 + .5 * h + lit, 0., 1.));
             c = mix(vec3(1.), c, clamp(den * 8., 0., 1.)); // thin edges stay white
-            c = mix(c, c * vec3(.62, .66, .78), dark * clamp(den * 5., 0., 1.));
             c = mix(sky, c, exp(-.0035 * d * d)); // distance fades into the sky
             float a = (1. - exp(-30. * den * step)) * (1. - sum.a);
             sum += vec4(c * a, a);
@@ -139,18 +133,7 @@
   const cover = gl.getUniformLocation(program, 'k')
   const pointer = gl.getUniformLocation(program, 'm')
 
-  // ---- music: the Aria from Bach's Goldberg Variations, loaded only when asked for ----
-
-  let music
-  storm.addEventListener('click', () => {
-    stopChip()
-    music ??= new Audio('aria.mp3')
-    if (music.paused) music.play()
-    else music.pause()
-    storm.setAttribute('aria-pressed', !music.paused)
-  })
-
-  // ---- 8-bit music: Bach's Prelude in C (BWV 846) on a triangle wave, no file ----
+  // ---- music: Bach's Prelude in C (BWV 846) on a triangle wave, no audio file ----
 
   // Each bar of the prelude is five notes, as MIDI numbers, played in one fixed pattern.
   const bars = [
@@ -194,21 +177,16 @@
     again = setTimeout(playChip, (notes.length * beat + 6) * 1000)
   }
 
-  function stopChip() {
-    if (!chiptune) return
-    clearTimeout(again)
-    chiptune.close()
-    chiptune = null
-    chip.setAttribute('aria-pressed', false)
-  }
-
   chip.addEventListener('click', () => {
-    if (chiptune) return stopChip()
-    if (music) music.pause()
-    storm.setAttribute('aria-pressed', false)
-    chiptune = new AudioContext()
-    chip.setAttribute('aria-pressed', true)
-    playChip()
+    if (chiptune) {
+      clearTimeout(again)
+      chiptune.close()
+      chiptune = null
+    } else {
+      chiptune = new AudioContext()
+      playChip()
+    }
+    chip.setAttribute('aria-pressed', !!chiptune)
   })
 
   // ---- the page ----

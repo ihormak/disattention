@@ -56,17 +56,7 @@ button {
   cursor: pointer;
 }
 
-/* The storm cloud. sky.js darkens the cloud under this circle. */
-#storm {
-  left: 70%;
-  top: 30%;
-  width: 26vmin;
-  height: 26vmin;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-}
-
-/* The small pixel cloud in the corner, for the 8-bit music. */
+/* The small pixel cloud in the corner, for the music. */
 #chip {
   left: 0;
   bottom: 0;
@@ -99,7 +89,6 @@ button {
   to { opacity: 1; transform: translateY(3px); }
 }
 
-.cloudy #storm,
 .cloudy #chip,
 .clear #chip { display: block; }
 .cloudy p { opacity: 0; }
