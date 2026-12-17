@@ -1,0 +1,6 @@
+{
+  "name": "disattention",
+  "compatibility_date": "2026-12-10",
+  "assets": { "directory": "./site" },
+  "routes": [{ "pattern": "disattention.com", "custom_domain": true }]
+}
