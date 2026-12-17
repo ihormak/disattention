@@ -1,5 +1,6 @@
 // The page opens under heavy cloud. Waiting clears it slowly, waving clears it
-// faster. After a few seconds the words show as a faint blur, and sharpen as it goes.
+// faster. After a few seconds the words show as a faint blur; once the sky is
+// clear they come into focus one line at a time.
 // The pixel cloud in the corner plays 8-bit music, and rains while it does.
 //
 // Without WebGL, or with reduced motion, there are no clouds and the words
@@ -217,7 +218,7 @@
     watched += dt
     root.style.setProperty('--hint', Math.min(1, Math.max(0, (watched - 5) / 3)))
 
-    // The words sharpen with the clearing, mostly in its last third.
+    // The blurred words ease a little with the clearing; style.css brings them into focus at the end.
     const show = Math.max(0, (progress - .3) / .7)
     root.style.setProperty('--show', show * show * (3 - 2 * show))
 

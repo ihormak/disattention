@@ -2,7 +2,7 @@
 
 One page. It opens under heavy cloud. After a few seconds three lines of text show
 through, too blurred to read. Wait about a minute, or wave at it for about ten
-seconds, and the sky clears and the words come into focus.
+seconds, and the sky clears and the lines come into focus one at a time.
 
 The small pixel cloud in the corner plays Bach's Prelude in C as 8-bit music, and
 rains while it does. Pressing it again stops both.

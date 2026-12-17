@@ -94,10 +94,23 @@ button {
 
 /* Under cloud the words are hidden, then a faint blur: sky.js raises --hint
    from 0 to 1 after a few seconds, and --show from 0 to 1 as the sky clears.
-   They only become readable near the end. */
+   The blur eases a little with the clearing but stays unreadable. */
 .cloudy p {
-  opacity: calc(var(--hint, 0) * (0.45 + 0.55 * var(--show, 0)));
-  filter: blur(calc((1 - var(--show, 0)) * 0.3em));
+  opacity: calc(var(--hint, 0) * (0.45 + 0.15 * var(--show, 0)));
+  filter: blur(calc(0.3em - 0.1em * var(--show, 0)));
+}
+
+/* Once the sky is clear the lines come into focus one at a time,
+   starting from where the blur above left off. */
+.clear p {
+  animation: focus 4s ease-out both;
+}
+.clear p:nth-child(1) { animation-delay: 0.5s; }
+.clear p:nth-child(2) { animation-delay: 4s; }
+.clear p:nth-child(3) { animation-delay: 7.5s; }
+
+@keyframes focus {
+  from { opacity: 0.6; filter: blur(0.2em); }
 }
 
 /* While there is cloud to clear, the cursor is a small pale dot. */
