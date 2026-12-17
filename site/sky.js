@@ -1,6 +1,6 @@
 // The page opens under heavy cloud. Waiting clears it slowly, waving clears it
-// faster, and the words only appear in the clear sky. The pixel cloud in the
-// corner plays 8-bit music, and rains while it does.
+// faster. The words start as a faint blur behind it and sharpen as it goes.
+// The pixel cloud in the corner plays 8-bit music, and rains while it does.
 //
 // Without WebGL, or with reduced motion, there are no clouds and the words
 // are simply there.
@@ -52,7 +52,7 @@
       q = q * 2.01 + 3.1; f += .075 * noise(q);
       q = q * 2.02 + 3.1; f += .045 * noise(q);
       float shape = smoothstep(0., .12, h) * smoothstep(1., .35, h); // flat base, rounded top
-      return f - mix(.7, .41, k) - .45 * (1. - shape) + lift;
+      return f - mix(.7, .37, k) - .45 * (1. - shape) + lift;
     }
 
     void main() {
@@ -208,9 +208,13 @@
     const dt = Math.min((now - last) / 1000, .1)
     last = now
 
-    // Two minutes of waiting clears the sky; so does about ten seconds of waving.
+    // A minute of waiting clears the sky; so does about ten seconds of waving.
     const waving = now - touched < 200
-    progress = Math.min(1, progress + dt * (1 / 120 + (waving ? 1 / 11 : 0)))
+    progress = Math.min(1, progress + dt * (1 / 60 + (waving ? 1 / 11 : 0)))
+
+    // The words sharpen with the clearing, mostly in its last third.
+    const show = Math.max(0, (progress - .3) / .7)
+    root.style.setProperty('--show', show * show * (3 - 2 * show))
 
     // The clearing around the pointer trails it, and closes once it rests.
     const here = now - touched < 1500

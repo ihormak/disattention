@@ -91,16 +91,15 @@ button {
 
 .cloudy #chip,
 .clear #chip { display: block; }
-.cloudy p { opacity: 0; }
 
-/* Once the sky is clear the words arrive one at a time. */
-.clear p {
-  animation: appear 5s ease-out both;
+/* Under cloud the words are a faint blur. sky.js raises --show from 0 to 1
+   as the sky clears, and they only become readable near the end. */
+.cloudy p {
+  opacity: calc(0.45 + 0.55 * var(--show, 0));
+  filter: blur(calc((1 - var(--show, 0)) * 0.3em));
 }
-.clear p:nth-child(1) { animation-delay: 1s; }
-.clear p:nth-child(2) { animation-delay: 5s; }
-.clear p:nth-child(3) { animation-delay: 9s; }
 
-@keyframes appear {
-  from { opacity: 0; }
+/* While there is cloud to clear, the cursor is a small pale dot. */
+.cloudy {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23fff' fill-opacity='.25'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23fffaf0' stroke='%231b2a44' stroke-opacity='.35'/%3E%3C/svg%3E") 12 12, auto;
 }
