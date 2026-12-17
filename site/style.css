@@ -92,10 +92,11 @@ button {
 .cloudy #chip,
 .clear #chip { display: block; }
 
-/* Under cloud the words are a faint blur. sky.js raises --show from 0 to 1
-   as the sky clears, and they only become readable near the end. */
+/* Under cloud the words are hidden, then a faint blur: sky.js raises --hint
+   from 0 to 1 after a few seconds, and --show from 0 to 1 as the sky clears.
+   They only become readable near the end. */
 .cloudy p {
-  opacity: calc(0.45 + 0.55 * var(--show, 0));
+  opacity: calc(var(--hint, 0) * (0.45 + 0.55 * var(--show, 0)));
   filter: blur(calc((1 - var(--show, 0)) * 0.3em));
 }
 

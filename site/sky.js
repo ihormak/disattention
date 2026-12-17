@@ -1,5 +1,5 @@
 // The page opens under heavy cloud. Waiting clears it slowly, waving clears it
-// faster. The words start as a faint blur behind it and sharpen as it goes.
+// faster. After a few seconds the words show as a faint blur, and sharpen as it goes.
 // The pixel cloud in the corner plays 8-bit music, and rains while it does.
 //
 // Without WebGL, or with reduced motion, there are no clouds and the words
@@ -194,6 +194,7 @@
   let targetX = 0, targetY = 0, x = 0, y = 0, presence = 0
   let touched = -Infinity, last = 0
   let progress = 0 // 0 under full cloud, 1 when the sky is clear
+  let watched = 0 // seconds spent on the page
 
   const draw = now => {
     gl.uniform2f(size, canvas.width, canvas.height)
@@ -211,6 +212,10 @@
     // A minute of waiting clears the sky; so does about ten seconds of waving.
     const waving = now - touched < 200
     progress = Math.min(1, progress + dt * (1 / 60 + (waving ? 1 / 11 : 0)))
+
+    // Nothing but cloud for five seconds, then the blurred words fade in over three.
+    watched += dt
+    root.style.setProperty('--hint', Math.min(1, Math.max(0, (watched - 5) / 3)))
 
     // The words sharpen with the clearing, mostly in its last third.
     const show = Math.max(0, (progress - .3) / .7)
