@@ -64,8 +64,8 @@
       vec3 sky = mix(vec3(.87, .91, .94), vec3(.50, .68, .87), pow(v, .9));
       sky = mix(sky, vec3(.95, .90, .85), .6 * pow(1. - v, 4.));
 
-      float part = m.z * smoothstep(.3, 0., length(gl_FragCoord.xy - m.xy) / unit);
-      lift = -.4 * part;
+      float part = m.z * smoothstep(.14, 0., length(gl_FragCoord.xy - m.xy) / unit);
+      lift = -.28 * part;
 
       vec4 sum = vec4(0.);
       if (k > 0.) {
